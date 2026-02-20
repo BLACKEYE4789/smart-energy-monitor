@@ -1,0 +1,83 @@
+:root {
+  /* Fusion Smart Palette */
+  --bg-primary: #10102b;
+  /* Deep Navy Background */
+  --bg-secondary: #1a1f4d;
+  /* Card Background */
+  --bg-sidebar: #0b0b1f;
+  /* Sidebar Background */
+
+  --text-primary: #ffffff;
+  --text-secondary: #a9a9c2;
+  --text-accent: #00f2ff;
+  /* Cyan */
+
+  /* Neon Accents */
+  --accent-cyan: #00f2ff;
+  --accent-yellow: #ffe600;
+  --accent-purple: #b537f2;
+  --accent-pink: #ff4d6d;
+  --accent-green: #00ff9d;
+
+  /* Chart Colors */
+  --chart-electricity: #00f2ff;
+  --chart-gas: #ffe600;
+  --chart-cost: #b537f2;
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Outfit', sans-serif;
+
+  /* Spacing & Radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 300ms ease;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  transition: background-color var(--transition-normal), color var(--transition-normal);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  margin-bottom: 0.5em;
+  letter-spacing: 0.02em;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-sidebar);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333366;
+  border-radius: 4px;
+}
+
+[::-webkit-scrollbar-thumb:hover] {
+  background: #5555aa;
+}

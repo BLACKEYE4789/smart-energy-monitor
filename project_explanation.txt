@@ -1,0 +1,81 @@
+Smart Energy Monitor - Project Documentation
+============================================
+
+Overview
+--------
+The Smart Energy Monitor is an advanced, real-time dashboard application designed to simulate, visualize, and optimize household energy consumption. It provides a comprehensive view of an interactive smart home's power usage, integrating appliances, solar generation, EV charging, and home battery storage. The primary goal is to help users understand their energy habits, reduce their carbon footprint, and manage their electricity bills through intelligent, automated insights.
+
+Key Features & Functionality
+----------------------------
+
+1. Real-Time Energy Simulation Engine
+   - Calculates power draw (in Watts) second-by-second for all active appliances.
+   - Converts real-time load into cumulative metrics: Total Energy (kWh), Total Cost (₹), and Carbon Footprint (kg CO2).
+   - Features adjustable simulation speeds (1x to 60x), allowing users to observe a full day's usage in minutes.
+
+2. Appliance Management
+   - Interactive toggles for various household appliances (AC, Fridge, TV, Lights) grouped by room.
+   - Each appliance has a predefined power rating (e.g., AC: 1500W, LED: 20W).
+   - Simulates appliance health degradation over time, requiring "repairs" when health falls below a critical threshold.
+
+3. Solar & Battery Integration
+   - Solar Panel Simulation: Generates power dynamically based on the time of day (bell curve from 6 AM to 6 PM) and varying weather conditions (Sunny, Cloudy, Rainy, Stormy).
+   - Home Battery (Powerwall concept): Stores excess solar energy. When solar output is insufficient, the system intelligently draws from the battery before pulling from the grid. Starts empty and only charges via surplus solar.
+
+4. Electric Vehicle (EV) Charging
+   - Simulates an EV plugged into the home network.
+   - Charging automatically stops when the target battery level (e.g., 80%) is reached.
+   - The AI coach monitors excess solar generation and proactively suggests plugging in the EV to utilize "free" energy.
+
+5. Time-of-Use (TOU) Pricing & Budgeting
+   - Implements dynamic electricity rates based on the hour.
+     - Peak Rate (6 PM - 9 PM): Highest cost.
+     - Off-Peak Rate (11 PM - 5 AM): Lowest cost.
+     - Standard Rate: Applied at all other times.
+   - Tracks monthly budget limits vs. actual spent, providing visual progress bars and warnings as usage approaches limits.
+
+6. Intelligent Scheduling
+   - Users can schedule appliances to turn on/off at specific times (e.g., run the washing machine during off-peak hours).
+   - Schedules can be set as one-time or recurring daily events.
+
+7. AI Assistant & Alerts Panel
+   - "Coach Mode": Provides real-time, context-aware suggestions. For example, advising to shift heavy loads during peak pricing or notifying when the home is running 100% on clean energy.
+   - Alerts: Displays critical warnings (e.g., "Grid Down" in offline mode, "Appliance Maintenance Required") and informational messages (e.g., "Peak Hours Active").
+
+8. Advanced Visualizations
+   - Power Analysis Chart: A responsive line/area chart showing the historical trend of Total Load, Solar Generation, and Net Grid usage over the last 60 data points.
+   - Efficiency & Carbon Gauges: Visual meters indicating how efficiently the home is currently operating and the cumulative carbon footprint.
+   - Cost Breakdown (Donut Chart): Analyzes which appliance categories (HVAC, Lighting, Kitchen, etc.) are consuming the most budget.
+
+Use Cases & Target Audience
+---------------------------
+
+1. Educational Tool
+   - Use Case: Teaching students or individuals about energy conservation, the impact of time-of-use tariffs, and how solar/battery systems interact with grid consumption.
+   - Audience: Students, educators, eco-conscious beginners.
+
+2. Smart Home Visualization Prototype
+   - Use Case: Serving as a front-end prototype for actual IoT hardware (e.g., smart plugs, solar inverters) to demonstrate how a unified dashboard would look and behave.
+   - Audience: IoT developers, hardware manufacturers, UI/UX designers in the energy sector.
+
+3. Financial Planning & Budgeting
+   - Use Case: Allowing users to simulate their daily routines to estimate their monthly electricity bills and identify which habits (like leaving the AC on all day) are the most expensive.
+   - Audience: Homeowners, budget-conscious consumers.
+
+4. Solar/EV ROI Demonstration
+   - Use Case: Showing potential customers the financial and environmental benefits of installing solar panels or home batteries by simulating a house with and without them over accelerated time.
+   - Audience: Solar sales teams, renewable energy consultants.
+
+Technical Architecture (High-Level)
+-----------------------------------
+- Framework: React (Vite)
+- State Management: React Context API (`EnergyContext.jsx`) orchestrates the complex simulation loop state (time, tariffs, batteries, appliances) to avoid prop-drilling.
+- Styling: Tailwind CSS for responsive, modern, dark-themed UI components.
+- Icons: Lucide React for consistent, scalable vector icons.
+- Charts: Recharts for plotting real-time telemetry data.
+
+Future Expansion Possibilities
+------------------------------
+- Backend Integration: Connecting to a real backend (Node.js/Python) to store historical data persistently in a database (PostgreSQL/MongoDB).
+- Real IoT Data: Replacing the simulation logic with actual WebSockets streaming data from physical smart meters or MQTT brokers.
+- Advanced AI: Utilizing an LLM API (like OpenAI or Gemini) to parse user habits and generate highly personalized, natural-language energy saving reports instead of rule-based logic.
